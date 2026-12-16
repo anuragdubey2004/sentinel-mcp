@@ -1,0 +1,30 @@
+[project]
+name = "sentinel-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "anuragdubey2004", email = "anuragdubey635@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.166.0",
+    "fastmcp>=4.2.7",
+    "flashrank>=0.2.10",
+    "langchain>=1.6.0",
+    "langchain-google-genai>=4.6.0",
+    "langchain-mcp-adapters>=0.3.1",
+    "pgvector>=0.5.1",
+    "psycopg2>=2.9.13",
+    "psycopg2-binary>=2.9.13",
+    "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.10",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+sentinel-mcp = "sentinel_mcp.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
