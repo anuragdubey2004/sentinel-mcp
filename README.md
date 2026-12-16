@@ -50,6 +50,36 @@ Instead of manually digging through raw stack traces and scattered runbooks duri
 
 ---
 
+## 📸 Live Postman Verification (Render Deployment)
+
+### 1. Past Solution Retrieval (`find_past_solutions`) & Error Inspection (`eval-thread-grounding-1`)
+Left: Searches past incidents for Redis connection timeouts via hybrid retrieval. &nbsp;&nbsp;&nbsp;&nbsp; Right: Inspects `orders-api` error ID 1 and streams its full stack trace without changing status.
+
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/3f2860a1-beac-4376-800e-7feeaad06f23" alt="Past Solution Retrieval" width="47%" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/0225d7c1-5b47-44e1-ba13-7d0db0377c35" alt="Error Inspection and Stack Trace" width="47%" />
+</p>
+
+### 2. Input Validation (`422`) & Live SSE Service Ranking (`eval-sse-contract-1`)
+Left: Rejects blank prompts at the FastAPI boundary with `422 Unprocessable Entity`. &nbsp;&nbsp;&nbsp;&nbsp; Right: Checks recent errors across services, ranks which service needs attention first, and completes the SSE stream.
+
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/58bd9739-5b3d-4936-b850-4efb6c24bb6e" alt="422 Input Validation Check" width="47%" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/deeaf5ef-e36b-45db-8f5e-db8e017c8d4d" alt="SSE Contract and Service Prioritization" width="47%" />
+</p>
+
+### 3. Hybrid Retrieval & FlashRank Reranking (`eval-retrieval-neon-1`)
+Finds past fixes for Neon PostgreSQL connection pool exhaustion and SSL timeouts and ranks the closest root cause.
+
+<p align="left">
+  <img src="https://github.com/user-attachments/assets/24602dd8-1ad8-46a3-ba09-02d2bebf4c14" alt="Hybrid Retrieval and Reranking" width="47%" />
+</p>
+
+
+---
+
 ## 🛠️ Tech Stack
 
 * **Backend & API:** Python, FastAPI, Uvicorn, Pydantic
